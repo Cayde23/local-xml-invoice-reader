@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p6f4g65xvLui+a4qztbiERHEWSgEQyb9mbVaBH96Pto=' 'sha256-oJ4ysU26AbTho1NNVh/8jfmX5iNOgKsovq7wXPizH/g='; style-src 'sha256-tdNg41cV09EueVt0CMF2p5q2HHPW+0SnatWMAAOsBhg='; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>本地 XML 发票阅读器</title>
+<style>:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#172b36;background:#f1f4f6;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button{font:inherit;font-size:14px;border:1px solid #ccd7dd;border-radius:7px;background:white;padding:10px 17px;color:#273c48;cursor:pointer}button:hover{background:#e9eff2}button:focus-visible{outline:3px solid #63baa8;outline-offset:3px}button:disabled{opacity:.4;cursor:default}button.primary{background:#126b5d;color:white;border-color:#126b5d}button.primary:hover{background:#0d574b}.toolbar{background:white;border-bottom:1px solid #dae2e6;padding:18px 4%;display:flex;justify-content:space-between;gap:20px;align-items:center}.brand{display:flex;align-items:center;gap:12px}.brand-icon{background:#126b5d;color:white;padding:9px 12px;border-radius:8px;font-size:20px}.brand strong{font-size:18px}.brand small{display:block;color:#7c8b94;font-size:11px;margin-top:5px;letter-spacing:2px}.actions{display:flex;gap:10px}main{max-width:1200px;margin:30px auto;padding:0 28px;min-height:75vh}.empty{border:1px dashed #bcccd0;border-radius:14px;background:#fafcfc;text-align:center;padding:100px 20px;margin:65px auto;max-width:800px}.empty h1{font-size:26px;font-weight:500}.empty p{color:#5e737f;line-height:1.9}.empty .muted{font-size:13px;color:#82929b;margin-top:26px}.file-icon{border:2px solid #83a99f;border-radius:9px;color:#126b5d;display:inline-block;padding:22px 15px;font-size:18px;font-weight:bold}.viewer-bar{display:flex;justify-content:space-between;gap:20px;padding:0 3px 15px;color:#69808c;font-size:13px;overflow-wrap:anywhere}.viewer-bar span:first-child{color:#243f4c}.paper-wrap{overflow-x:auto;padding:1px 1px 12px}.paper{--ink:#8b3551;color:#27202a;background:#fff;max-width:1100px;min-width:900px;margin:0 auto;padding:32px 35px 26px;box-shadow:0 4px 20px #20323f0c;border:1px solid #e3e6e8;font-family:"SimSun","Songti SC",serif;font-size:14px;line-height:1.7}.invoice-head{position:relative;min-height:120px}.invoice-head h1{text-align:center;font-size:26px;font-weight:500;letter-spacing:2px;color:var(--ink);margin:0 auto 12px;max-width:620px;border-bottom:3px double var(--ink);padding-bottom:7px}.invoice-kind{text-align:center;font-size:11px;color:#9a7d85}.invoice-meta{display:flex;justify-content:space-between;margin-top:21px;font-size:13px}.field{display:flex;gap:3px;overflow-wrap:anywhere;white-space:pre-wrap}.label{color:var(--ink);flex-shrink:0}.parties{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}.party{padding:12px 15px;min-height:146px}.party+.party{border-left:1px solid var(--ink)}.party h2{margin:0 0 6px;font-size:14px;color:var(--ink);font-weight:400;letter-spacing:7px}.party .field{font-size:12px}.party .field:nth-child(3){display:block}.party .field:nth-child(3) .label{display:block;font-size:11px}.items{border-collapse:collapse;width:100%;table-layout:fixed;border:1px solid var(--ink);border-top:0}.items th{color:var(--ink);font-weight:400;font-size:12px;padding:10px 4px;border-bottom:1px solid var(--ink)}.items th:first-child{width:28%}.items th:nth-child(2){width:10%}.items th:nth-child(3){width:6%}.items th:nth-child(4){width:7%}.items th:nth-child(5){width:13%}.items th:nth-child(6){width:13%}.items th:nth-child(7){width:10%}.items th:nth-child(8){width:13%}.items td{padding:9px 6px;vertical-align:top;overflow-wrap:anywhere;font-size:13px}.items td:first-child{white-space:pre-wrap}.num{text-align:right;font-variant-numeric:tabular-nums}.spacer{height:60px}.sum td{border-top:1px solid var(--ink);padding:10px 6px}.sum td:first-child{color:var(--ink);padding-left:14px}.total{display:flex;justify-content:space-between;border:1px solid var(--ink);border-top:0;padding:12px 14px;gap:15px}.total .field{gap:12px}.remarks{display:flex;border:1px solid var(--ink);border-top:0;min-height:90px;align-items:stretch}.vertical-label{display:flex;align-items:center;justify-content:center;color:var(--ink);width:50px;flex-shrink:0;border-right:1px solid var(--ink);writing-mode:vertical-rl;letter-spacing:10px}.remarks p{margin:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.drawer{padding:12px 14px 0}.source{background:#fff;border:1px solid #dde5e8;border-radius:8px;padding:15px 20px;margin-top:20px;font-size:12px;color:#526a77}.source summary{cursor:pointer;font-size:13px}.source pre{max-height:420px;overflow:auto;background:#f5f7f8;padding:15px;white-space:pre-wrap;word-break:break-all}.field-table{border-collapse:collapse;width:100%;table-layout:fixed}.field-table td{border-bottom:1px solid #e1e8eb;padding:6px;overflow-wrap:anywhere}.field-table td:first-child{width:65%;font-family:Consolas,monospace}.footnote{text-align:center;color:#8a989f;font-size:11px;line-height:1.8}footer{padding:20px 4%;border-top:1px solid #dae2e6;color:#8b9ba4;font-size:11px;display:flex;justify-content:space-between}.warnings,#status:not(:empty){background:#fff7e6;border:1px solid #eed9ab;border-radius:7px;padding:12px 16px;color:#855b1a;font-size:13px;margin-bottom:15px}.warnings p{margin:3px 0}.dragging main{outline:3px dashed #126b5d;outline-offset:5px}[hidden]{display:none!important}@media(max-width:700px){.toolbar{flex-direction:column;align-items:stretch;padding:16px}.actions{flex-wrap:wrap}.actions button{flex:1;padding:10px;font-size:12px}main{padding:0 12px;margin-top:20px}.empty{margin:25px auto;padding:60px 12px}.viewer-bar{font-size:11px}.paper{padding:25px;min-width:900px}.viewer-bar span{max-width:65%}}@media print{@page{size:A4 landscape;margin:12mm}body{background:white}.toolbar,footer,.viewer-bar,.source,.footnote,#status,#empty{display:none!important}main{margin:0;padding:0;max-width:none;min-height:0}.paper-wrap{overflow:visible;padding:0}.paper{min-width:0;width:100%;max-width:none;border:0;box-shadow:none;padding:0;font-size:12px}.invoice-head h1{font-size:24px}.items thead{display:table-header-group}.items tr,.party,.total,.remarks{break-inside:avoid}.warnings{font-size:10px;padding:4px 8px;margin-bottom:8px}.invoice-head{break-after:avoid}.spacer{height:35px}}
+</style>
+
+</head>
+<body>
+<header class="toolbar"><div class="brand"><span class="brand-icon">票</span><div><strong>XML 发票阅读器</strong><small>本地打开 · 离线预览</small></div></div><div class="actions"><button id="open" class="primary">打开 XML</button><button id="print" disabled>打印 / 另存 PDF</button><button id="clear" disabled>关闭发票</button></div><input id="file" type="file" accept=".xml,application/xml,text/xml" hidden></header>
+<main>
+<section id="empty" class="empty"><div class="file-icon">XML</div><h1>把发票放在这里</h1><p>拖入一个 XML 文件，或点击“打开 XML”</p><p class="muted">支持 EInvoice 结构的普通 / 专用电子发票通用字段<br>文件仅在本机内存中处理，不上传、不保存历史记录</p></section>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="viewer" hidden><div class="viewer-bar"><span id="filename"></span><span id="format"></span></div><div id="warnings" class="warnings" hidden></div><div class="paper-wrap"><article id="invoice" class="paper" aria-label="发票票面"></article></div><details class="source"><summary>查看 XML 原文与字段路径</summary><p>路径从 EInvoice 根节点开始；此视图用于核对源数据。</p><div id="fields"></div><pre id="raw"></pre></details><p class="footnote">依据 XML 数据生成的阅读视图 · 不代表税务查验或签名验证结果 · 打印时可在浏览器中关闭页眉和页脚</p></section>
+</main>
+<footer>本地 XML 阅读工具 <span>无需账号，无需联网</span></footer>
+<script>(function (root) {
+  'use strict';
+  const children = (node, name) => Array.from(node?.children || []).filter(n => n.localName === name);
+  function nodeAt(node, path) {
+    for (const name of path.split('/').filter(Boolean)) node = children(node, name)[0];
+    return node;
+  }
+  function value(node, path) { return nodeAt(node, path)?.textContent.trim() || ''; }
+  function decimal(s) {
+    if (typeof s !== 'string' || s.length > 128) return null;
+    if (!/^[+-]?\d+(?:\.\d+)?$/.test(s)) return null;
+    const neg = s.startsWith('-'); const [a, f = ''] = s.replace(/^[+-]/, '').split('.');
+    return { n: BigInt(a + f), scale: f.length, neg };
+  }
+  function cents(s) {
+    const d = decimal(s); if (!d) return null;
+    const divisor = 10n ** BigInt(d.scale);
+    const n = (d.n * 100n + divisor / 2n) / divisor;
+    return d.neg ? -n : n;
+  }
+  function money(s) {
+    const n = cents(s); if (n === null) return s || '—';
+    const a = n < 0n ? -n : n;
+    return (n < 0n ? '-' : '') + a / 100n + '.' + String(a % 100n).padStart(2, '0');
+  }
+  function trimDecimal(s) { return decimal(s) ? s.replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : s; }
+  function taxRate(s) {
+    const d = decimal(s); if (!d) return s || '—';
+    const raw = d.n.toString().padStart(d.scale + 1, '0');
+    const places = Math.max(0, d.scale - 2);
+    const digits = d.scale < 2 ? raw + '0'.repeat(2 - d.scale) : raw;
+    const txt = places ? digits.slice(0, -places) + '.' + digits.slice(-places) : digits;
+    return trimDecimal((d.neg ? '-' : '') + txt.replace(/^0+(?=\d)/, '')) + '%';
+  }
+  const paths = {
+    number: 'TaxSupervisionInfo/InvoiceNumber', date: 'TaxSupervisionInfo/IssueTime',
+    net: 'EInvoiceData/BasicInformation/TotalAmWithoutTax', tax: 'EInvoiceData/BasicInformation/TotalTaxAm',
+    total: 'EInvoiceData/BasicInformation/TotalTax-includedAmount', upper: 'EInvoiceData/BasicInformation/TotalTax-includedAmountInChinese',
+    drawer: 'EInvoiceData/BasicInformation/Drawer', remark: 'EInvoiceData/AdditionalInformation/Remark'
+  };
+  function parse(xml) {
+    if (xml.length > 10 * 1024 * 1024) throw new Error('文件超过 10 MB 限制。');
+    if (/<!\s*(DOCTYPE|ENTITY)\b/i.test(xml)) throw new Error('不接受含 DTD 或实体声明的 XML 文件。');
+    const doc = new DOMParser().parseFromString(xml, 'application/xml');
+    if (doc.getElementsByTagName('parsererror').length || doc.getElementsByTagNameNS('*', 'parsererror').length) throw new Error('XML 语法错误，请检查文件是否完整。');
+    const e = doc.documentElement;
+    if (!e || e.localName !== 'EInvoice') throw new Error('暂不支持此 XML 结构。当前支持以 EInvoice 为根节点的发票。');
+    const data = nodeAt(e, 'EInvoiceData');
+    if (!data || !nodeAt(data, 'BasicInformation')) throw new Error('缺少 EInvoiceData / BasicInformation，无法生成票面。');
+    const model = { warnings: [], fields: [] };
+    for (const [key, path] of Object.entries(paths)) model[key] = value(e, path);
+    model.number ||= value(e, 'Header/EIid');
+    model.date ||= value(e, 'EInvoiceData/BasicInformation/RequestTime');
+    model.version = value(e, 'Header/Version');
+    model.tag = value(e, 'Header/EInvoiceTag');
+    model.typeCode = value(e, 'Header/InherentLabel/GeneralOrSpecialVAT/LabelCode');
+    const label = value(e, 'Header/InherentLabel/GeneralOrSpecialVAT/LabelName');
+    model.type = label || ({ '01': '专用发票', '02': '普通发票' }[model.typeCode]) || '未识别票种';
+    model.title = /专用/.test(model.type) ? '电子发票（增值税专用发票）' : /普通/.test(model.type) ? '电子发票（普通发票）' : '电子发票';
+    model.blue = value(e, 'Header/InherentLabel/InIssuType/LabelCode');
+    for (const party of ['Buyer', 'Seller']) {
+      const n = nodeAt(data, party + 'Information');
+      model[party.toLowerCase()] = Object.fromEntries(['Name', 'IdNum', 'Addr', 'TelNum', 'BankName', 'BankAccNum'].map(k => [k, value(n, party + k)]));
+    }
+    const entries = children(data, 'IssuItemInformation');
+    model.items = entries.map(n => Object.fromEntries(['ItemName', 'SpecMod', 'MeaUnits', 'Quantity', 'UnPrice', 'Amount', 'TaxRate', 'ComTaxAm', 'TotaltaxIncludedAmount', 'TaxClassificationCode'].map(k => [k, value(n, k)])));
+    if (model.items.length > 5000) throw new Error('明细超过 5000 行限制。');
+    if (!model.number) model.warnings.push('缺少发票号码。');
+    if (!model.items.length || model.items.some(i => !i.ItemName)) model.warnings.push('明细为空或结构未识别；请对照 XML 原文，不应将此票面视为完整复原。');
+    if (!['普通发票', '专用发票', '增值税专用发票', '增值税普通发票'].includes(model.type)) model.warnings.push('此票种使用通用票面；专有业务信息请核对 XML 原文。');
+    const missing = ['net', 'tax', 'total'].filter(k => cents(model[k]) === null);
+    if (missing.length) model.warnings.push('部分合计金额缺失或不是数字，已保留原文。');
+    else if (cents(model.net) + cents(model.tax) !== cents(model.total)) model.warnings.push('不含税金额 + 税额与价税合计不一致，请核对原始发票。');
+    for (const [field, total] of [['Amount', 'net'], ['ComTaxAm', 'tax']]) {
+      const ns = model.items.map(i => cents(i[field]));
+      if (ns.length && ns.every(n => n !== null) && cents(model[total]) !== null && ns.reduce((a,b) => a+b, 0n) !== cents(model[total])) model.warnings.push((field === 'Amount' ? '明细金额' : '明细税额') + '之和与合计不一致。');
+    }
+    if (nodeAt(data, 'SpecificInformation')?.children.length) model.warnings.push('检测到特定业务信息；当前通用票面未展开，请在 XML 原文中核对。');
+    const walk = (n, path) => {
+      if (!n.children.length) { model.fields.push({ path, value: n.textContent.trim() }); return; }
+      const seen = {};
+      for (const c of n.children) {
+        seen[c.localName] = (seen[c.localName] || 0) + 1;
+        walk(c, path + '/' + c.localName + (children(n,c.localName).length > 1 ? '[' + seen[c.localName] + ']' : ''));
+      }
+    };
+    walk(e, 'EInvoice');
+    return model;
+  }
+  function decode(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let encoding = 'utf-8';
+    if (bytes[0] === 255 && bytes[1] === 254 || bytes[0] === 60 && bytes[1] === 0) encoding = 'utf-16le';
+    else if (bytes[0] === 254 && bytes[1] === 255 || bytes[0] === 0 && bytes[1] === 60) encoding = 'utf-16be';
+    else {
+      const head = new TextDecoder('ascii').decode(bytes.slice(0, 256));
+      encoding = head.match(/<\?xml[^>]*encoding\s*=\s*['"]([^'"]+)/i)?.[1] || encoding;
+    }
+    try { return new TextDecoder(encoding, { fatal: true }).decode(bytes); }
+    catch { throw new Error('无法按 XML 声明的字符编码读取文件。'); }
+  }
+  root.Invoice = { parse, decode, money, trimDecimal, taxRate, cents, paths };
+  if (typeof module !== 'undefined') module.exports = root.Invoice;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script><script>'use strict';
+const $ = id => document.getElementById(id);
+let loadId = 0;
+function el(tag, text, cls) {
+  const n = document.createElement(tag); if (text !== undefined) n.textContent = text;
+  if (cls) n.className = cls; return n;
+}
+function labeled(label, text) {
+  const p = el('div', undefined, 'field'); p.append(el('span', label, 'label'), el('span', text || '—')); return p;
+}
+function render(m) {
+  const paper = $('invoice'); paper.replaceChildren();
+  const head = el('div', undefined, 'invoice-head'); head.append(el('h1', m.title), el('div', m.blue === 'N' ? '红字发票' : 'XML 电子发票', 'invoice-kind'));
+  const meta = el('div', undefined, 'invoice-meta'); meta.append(labeled('发票号码：', m.number), labeled('开票日期：', m.date.replace('T', ' '))); head.append(meta); paper.append(head);
+  const parties = el('div', undefined, 'parties');
+  for (const [title, p] of [['购买方', m.buyer], ['销售方', m.seller]]) {
+    const box = el('section', undefined, 'party'); box.append(el('h2', title), labeled('名称：', p.Name), labeled('统一社会信用代码 / 纳税人识别号：', p.IdNum));
+    if (p.Addr || p.TelNum) box.append(labeled('地址、电话：', [p.Addr,p.TelNum].filter(Boolean).join('  ')));
+    if (p.BankName || p.BankAccNum) box.append(labeled('开户行及账号：', [p.BankName,p.BankAccNum].filter(Boolean).join('  ')));
+    parties.append(box);
+  }
+  paper.append(parties);
+  const table = el('table', undefined, 'items'); const thead = el('thead'); const hr = el('tr');
+  for (const text of ['项目名称','规格型号','单位','数量','单价','金额','税率 / 征收率','税额']) hr.append(el('th',text));
+  thead.append(hr); table.append(thead); const tbody = el('tbody');
+  for (const item of m.items) {
+    const row = el('tr');
+    const cells = [item.ItemName,item.SpecMod,item.MeaUnits,Invoice.trimDecimal(item.Quantity),Invoice.trimDecimal(item.UnPrice),Invoice.money(item.Amount),Invoice.taxRate(item.TaxRate),Invoice.money(item.ComTaxAm)];
+    cells.forEach((v,i) => row.append(el('td',v || '—',i >= 3 ? 'num' : ''))); tbody.append(row);
+  }
+  if (m.items.length < 4) { const tr=el('tr',undefined,'spacer'); const td=el('td',''); td.colSpan=8;tr.append(td);tbody.append(tr); }
+  const sum = el('tr', undefined, 'sum'); const title = el('td', '合计'); title.colSpan=5;sum.append(title,el('td',Invoice.money(m.net),'num'),el('td',''),el('td',Invoice.money(m.tax),'num'));tbody.append(sum);table.append(tbody);paper.append(table);
+  const total=el('div',undefined,'total'); total.append(labeled('价税合计（大写）',m.upper),labeled('（小写）',m.total ? '¥ ' + Invoice.money(m.total) : '—')); paper.append(total);
+  const remark=el('div',undefined,'remarks');remark.append(el('span','备 注','vertical-label'),el('p',m.remark || '—'));paper.append(remark);
+  paper.append(el('div','开票人：' + (m.drawer || '—'),'drawer'));
+  $('warnings').replaceChildren(...m.warnings.map(w => el('p',w)));$('warnings').hidden=!m.warnings.length;
+  const fields=el('table',undefined,'field-table');
+  for (const f of m.fields) { const r=el('tr');r.append(el('td',f.path),el('td',f.value || '（空）'));fields.append(r); } $('fields').replaceChildren(fields);
+}
+async function openFile(file) {
+  const id = ++loadId;
+  $('status').textContent='';
+  try {
+    if (!file || !/\.xml$/i.test(file.name)) throw new Error('请选择一个 .xml 文件。');
+    if (file.size > 10 * 1024 * 1024) throw new Error('文件超过 10 MB 限制。');
+    const xml = Invoice.decode(await file.arrayBuffer());
+    if (id !== loadId) return;
+    const model = Invoice.parse(xml); render(model);
+    $('raw').textContent=xml; $('filename').textContent=file.name;
+    $('format').textContent=['EInvoice',model.version && 'v'+model.version,model.items.length+' 条明细'].filter(Boolean).join(' · ');
+    $('empty').hidden=true;$('viewer').hidden=false;$('print').disabled=false;$('clear').disabled=false;
+    document.title=(model.number || file.name)+' · XML 发票阅读器';
+  } catch(e) { if (id === loadId) { closeInvoice(false); $('status').textContent=e.message; } }
+  finally { if (id === loadId) $('file').value=''; }
+}
+function closeInvoice(reset=true) {
+  ++loadId;
+  $('file').value='';
+  $('viewer').hidden=true;$('empty').hidden=false;$('print').disabled=true;$('clear').disabled=true;
+  for (const id of ['invoice','fields','raw','filename','format','warnings']) $(id).replaceChildren();
+  document.title='本地 XML 发票阅读器';if(reset)$('status').textContent='';
+}
+$('open').addEventListener('click',()=>$('file').click());
+$('file').addEventListener('change',e=>{if(e.target.files[0])openFile(e.target.files[0]);});
+$('print').addEventListener('click',()=>window.print());$('clear').addEventListener('click',()=>closeInvoice());
+window.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging');});
+window.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging');});
+window.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');const files=e.dataTransfer.files;if(files.length!==1){$('status').textContent='请一次拖入一个 XML 文件。';return;}openFile(files[0]);});
+window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='o'){e.preventDefault();$('file').click();}});
+</script></body></html>
