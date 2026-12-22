@@ -3,19 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p6f4g65xvLui+a4qztbiERHEWSgEQyb9mbVaBH96Pto=' 'sha256-oJ4ysU26AbTho1NNVh/8jfmX5iNOgKsovq7wXPizH/g='; style-src 'sha256-tdNg41cV09EueVt0CMF2p5q2HHPW+0SnatWMAAOsBhg='; img-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p6f4g65xvLui+a4qztbiERHEWSgEQyb9mbVaBH96Pto=' 'sha256-WftaAwkzodwXoiuMG70Wry+UyMx2GIWbCe+EoK1YeAY=' 'sha256-FItquLGD0yrgQaIwan5DN3tVj9yGec0QRguU9Y2CL2Q=' 'sha256-jYBUM/HM8AvUiOxiWr0n14rv4+CWFYbfXuyMyR7qS7k=' 'sha256-94I6TA4EFoTMWDFHg5nXQul2B0T9AEGsI3UcMlkdllA=' 'sha256-IdVLoLie7mILrQhzXvEEwhAaAeXxgUwZttnw0rctrWk='; style-src 'sha256-XggRBAIsQ4Jw567xnDlXguQlVmRm7FfVKuOWLr7roUQ='; img-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>本地 XML 发票阅读器</title>
 <style>:root{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#172b36;background:#f1f4f6;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button{font:inherit;font-size:14px;border:1px solid #ccd7dd;border-radius:7px;background:white;padding:10px 17px;color:#273c48;cursor:pointer}button:hover{background:#e9eff2}button:focus-visible{outline:3px solid #63baa8;outline-offset:3px}button:disabled{opacity:.4;cursor:default}button.primary{background:#126b5d;color:white;border-color:#126b5d}button.primary:hover{background:#0d574b}.toolbar{background:white;border-bottom:1px solid #dae2e6;padding:18px 4%;display:flex;justify-content:space-between;gap:20px;align-items:center}.brand{display:flex;align-items:center;gap:12px}.brand-icon{background:#126b5d;color:white;padding:9px 12px;border-radius:8px;font-size:20px}.brand strong{font-size:18px}.brand small{display:block;color:#7c8b94;font-size:11px;margin-top:5px;letter-spacing:2px}.actions{display:flex;gap:10px}main{max-width:1200px;margin:30px auto;padding:0 28px;min-height:75vh}.empty{border:1px dashed #bcccd0;border-radius:14px;background:#fafcfc;text-align:center;padding:100px 20px;margin:65px auto;max-width:800px}.empty h1{font-size:26px;font-weight:500}.empty p{color:#5e737f;line-height:1.9}.empty .muted{font-size:13px;color:#82929b;margin-top:26px}.file-icon{border:2px solid #83a99f;border-radius:9px;color:#126b5d;display:inline-block;padding:22px 15px;font-size:18px;font-weight:bold}.viewer-bar{display:flex;justify-content:space-between;gap:20px;padding:0 3px 15px;color:#69808c;font-size:13px;overflow-wrap:anywhere}.viewer-bar span:first-child{color:#243f4c}.paper-wrap{overflow-x:auto;padding:1px 1px 12px}.paper{--ink:#8b3551;color:#27202a;background:#fff;max-width:1100px;min-width:900px;margin:0 auto;padding:32px 35px 26px;box-shadow:0 4px 20px #20323f0c;border:1px solid #e3e6e8;font-family:"SimSun","Songti SC",serif;font-size:14px;line-height:1.7}.invoice-head{position:relative;min-height:120px}.invoice-head h1{text-align:center;font-size:26px;font-weight:500;letter-spacing:2px;color:var(--ink);margin:0 auto 12px;max-width:620px;border-bottom:3px double var(--ink);padding-bottom:7px}.invoice-kind{text-align:center;font-size:11px;color:#9a7d85}.invoice-meta{display:flex;justify-content:space-between;margin-top:21px;font-size:13px}.field{display:flex;gap:3px;overflow-wrap:anywhere;white-space:pre-wrap}.label{color:var(--ink);flex-shrink:0}.parties{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink)}.party{padding:12px 15px;min-height:146px}.party+.party{border-left:1px solid var(--ink)}.party h2{margin:0 0 6px;font-size:14px;color:var(--ink);font-weight:400;letter-spacing:7px}.party .field{font-size:12px}.party .field:nth-child(3){display:block}.party .field:nth-child(3) .label{display:block;font-size:11px}.items{border-collapse:collapse;width:100%;table-layout:fixed;border:1px solid var(--ink);border-top:0}.items th{color:var(--ink);font-weight:400;font-size:12px;padding:10px 4px;border-bottom:1px solid var(--ink)}.items th:first-child{width:28%}.items th:nth-child(2){width:10%}.items th:nth-child(3){width:6%}.items th:nth-child(4){width:7%}.items th:nth-child(5){width:13%}.items th:nth-child(6){width:13%}.items th:nth-child(7){width:10%}.items th:nth-child(8){width:13%}.items td{padding:9px 6px;vertical-align:top;overflow-wrap:anywhere;font-size:13px}.items td:first-child{white-space:pre-wrap}.num{text-align:right;font-variant-numeric:tabular-nums}.spacer{height:60px}.sum td{border-top:1px solid var(--ink);padding:10px 6px}.sum td:first-child{color:var(--ink);padding-left:14px}.total{display:flex;justify-content:space-between;border:1px solid var(--ink);border-top:0;padding:12px 14px;gap:15px}.total .field{gap:12px}.remarks{display:flex;border:1px solid var(--ink);border-top:0;min-height:90px;align-items:stretch}.vertical-label{display:flex;align-items:center;justify-content:center;color:var(--ink);width:50px;flex-shrink:0;border-right:1px solid var(--ink);writing-mode:vertical-rl;letter-spacing:10px}.remarks p{margin:8px 12px;white-space:pre-wrap;overflow-wrap:anywhere}.drawer{padding:12px 14px 0}.source{background:#fff;border:1px solid #dde5e8;border-radius:8px;padding:15px 20px;margin-top:20px;font-size:12px;color:#526a77}.source summary{cursor:pointer;font-size:13px}.source pre{max-height:420px;overflow:auto;background:#f5f7f8;padding:15px;white-space:pre-wrap;word-break:break-all}.field-table{border-collapse:collapse;width:100%;table-layout:fixed}.field-table td{border-bottom:1px solid #e1e8eb;padding:6px;overflow-wrap:anywhere}.field-table td:first-child{width:65%;font-family:Consolas,monospace}.footnote{text-align:center;color:#8a989f;font-size:11px;line-height:1.8}footer{padding:20px 4%;border-top:1px solid #dae2e6;color:#8b9ba4;font-size:11px;display:flex;justify-content:space-between}.warnings,#status:not(:empty){background:#fff7e6;border:1px solid #eed9ab;border-radius:7px;padding:12px 16px;color:#855b1a;font-size:13px;margin-bottom:15px}.warnings p{margin:3px 0}.dragging main{outline:3px dashed #126b5d;outline-offset:5px}[hidden]{display:none!important}@media(max-width:700px){.toolbar{flex-direction:column;align-items:stretch;padding:16px}.actions{flex-wrap:wrap}.actions button{flex:1;padding:10px;font-size:12px}main{padding:0 12px;margin-top:20px}.empty{margin:25px auto;padding:60px 12px}.viewer-bar{font-size:11px}.paper{padding:25px;min-width:900px}.viewer-bar span{max-width:65%}}@media print{@page{size:A4 landscape;margin:12mm}body{background:white}.toolbar,footer,.viewer-bar,.source,.footnote,#status,#empty{display:none!important}main{margin:0;padding:0;max-width:none;min-height:0}.paper-wrap{overflow:visible;padding:0}.paper{min-width:0;width:100%;max-width:none;border:0;box-shadow:none;padding:0;font-size:12px}.invoice-head h1{font-size:24px}.items thead{display:table-header-group}.items tr,.party,.total,.remarks{break-inside:avoid}.warnings{font-size:10px;padding:4px 8px;margin-bottom:8px}.invoice-head{break-after:avoid}.spacer{height:35px}}
+.rename-panel{background:white;border:1px solid #d8e3e4;border-radius:10px;padding:16px;margin-bottom:18px;font-size:13px}.rename-top,.rename-options,.rename-bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:10px}.rename-top strong{margin-right:auto}.rename-panel small{display:block;color:#6c818c;line-height:1.8}.rename-options input:not([type=checkbox]){font:inherit;padding:8px;border:1px solid #bfcfd5;border-radius:5px;max-width:240px}.rename-options label{display:flex;gap:6px;align-items:center}.rename-bottom{justify-content:space-between}#rename-preview{overflow-wrap:anywhere;color:#126b5d}.paper.ofd-document{padding:0;min-width:0;background:transparent;border:0;box-shadow:none}.ofd-page{display:block;background:white;max-width:100%;height:auto;margin:0 auto 20px;box-shadow:0 3px 20px #243f4c18}.ofd-page text{white-space:pre}@media print{.rename-panel{display:none!important}.ofd-page{box-shadow:none;max-width:100%;break-after:page;break-inside:avoid;margin:0}.ofd-page:last-child{break-after:auto}}
+.batch-panel{background:white;border:1px solid #d8e3e4;border-radius:10px;margin:0 0 20px;padding:16px}.batch-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.batch-top strong{margin-right:auto}.batch-panel p{font-size:12px;color:#607782;line-height:1.8}.batch-scroll{overflow:auto;max-height:430px}.batch-table{border-collapse:collapse;width:100%;min-width:850px;font-size:12px;table-layout:fixed}.batch-table th{position:sticky;top:0;background:#edf5f2;text-align:left;z-index:1}.batch-table td,.batch-table th{padding:10px 7px;border-bottom:1px solid #e1e9e9;vertical-align:top;overflow-wrap:anywhere}.batch-table th:first-child{width:50px}.batch-table th:nth-child(2){width:23%}.batch-table th:nth-child(3){width:100px}.batch-table th:nth-child(4){width:150px}.batch-table input:not([type=checkbox]){font:inherit;padding:6px;border:1px solid #c3d3d8;border-radius:4px;width:100%;margin:4px 0}.file-button{border:0;background:none;padding:0;color:#126b5d;font-size:12px;text-align:left;overflow-wrap:anywhere;max-width:100%}#batch-summary{font-weight:600;color:#126b5d}@media print{.batch-panel{display:none!important}}
+.folder-strip{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;font-size:13px;padding:0 2px 16px;color:#47616a}
+.folder-strip strong{color:#126b5d;overflow-wrap:anywhere}
+.folder-strip label{margin-left:auto}
+.folder-strip button,.rename-top button,.batch-top button,.rename-bottom button{padding:8px 12px;font-size:13px}
+#folder{background:#126b5d;color:white;border-color:#126b5d}
+.folder-strip small,.batch-panel small{color:#617781;font-size:12px}
+input[type=checkbox]{accent-color:#126b5d;cursor:pointer;vertical-align:middle}
+input:focus-visible{outline:2px solid #289782;outline-offset:1px}
+.rules{padding:0 0 14px;border-bottom:1px solid #e0eaea;font-size:13px;margin-bottom:16px}
+.rules span,.rules output{font-size:12px;color:#526a77}
+.rules output{margin-left:auto;font-family:Consolas,"Microsoft YaHei",sans-serif;color:#126b5d;background:#eaf6f1;padding:6px 10px;border-radius:5px;overflow-wrap:anywhere}
+.batch-table tbody tr{cursor:pointer}
+.batch-table tbody tr:hover{background:#f4faf8}
+.batch-table tbody tr.active{background:#e6f5f0}
+.batch-table tr.active td:first-child{box-shadow:inset 3px 0 #168571}
+.batch-table td:nth-child(5){color:#126b5d;font-weight:600;font-variant-numeric:tabular-nums}
+.batch-table tr{scroll-margin-top:42px}
+.batch-table th:first-child{width:44px}
+.batch-table th:nth-child(3){width:90px}
+.batch-table th:nth-child(4){width:125px}
+.batch-table th:nth-child(6){width:17%}
+.batch-table{min-width:700px}
+.view-badge{display:block;width:max-content;font-size:11px;color:white;background:#126b5d;border-radius:4px;padding:2px 6px;margin-top:6px}
+.batch-scroll{max-height:min(38vh,380px)}
+.batch-panel,#viewer{min-width:0}
+#viewer.loading{visibility:hidden}
+.rename-top{gap:8px}
+.rename-top strong{color:#126b5d}
+.rename-bottom{margin-bottom:0}
+.rename-bottom span{flex:1;min-width:160px}
+.single input{width:150px}
+#rename-amount{width:106px}
+#filename{flex:1;font-weight:600}
+#format{flex-shrink:0}
+#recent{max-width:300px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+@media screen and (min-width:1560px){
+  main:has(#viewer:not([hidden])){max-width:2080px}
+  .workspace:has(#viewer:not([hidden])){display:grid;grid-template-columns:minmax(740px,46fr) minmax(0,54fr);gap:20px;align-items:start}
+  .workspace:has(#viewer:not([hidden])) .batch-panel{position:sticky;top:12px}
+  .batch-scroll{max-height:calc(100vh - 405px);min-height:170px}
+  .paper:not(.ofd-document){zoom:.86}
+}
+@media screen and (min-width:1790px){.paper:not(.ofd-document){zoom:1}}
+@media screen and (max-width:1559px){
+  .batch-panel{margin-bottom:14px}
+  .rename-panel{margin-bottom:12px}
+  .batch-table td,.batch-table th{padding:7px}
+  .rename-top,.rename-options,.viewer-bar{margin-bottom:8px}
+  .viewer-bar{padding-bottom:0}
+}
+@media screen and (max-width:950px){
+  .toolbar,.actions{flex-wrap:wrap}
+  .folder-strip label,.rules output{margin-left:0}
+  .rename-options{gap:8px}
+  .single label{flex-wrap:wrap}
+}
+@media print{.folder-strip{display:none!important}}
 </style>
+
+
+
+
+
 
 </head>
 <body>
-<header class="toolbar"><div class="brand"><span class="brand-icon">票</span><div><strong>XML 发票阅读器</strong><small>本地打开 · 离线预览</small></div></div><div class="actions"><button id="open" class="primary">打开 XML</button><button id="print" disabled>打印 / 另存 PDF</button><button id="clear" disabled>关闭发票</button></div><input id="file" type="file" accept=".xml,application/xml,text/xml" hidden></header>
+<header class="toolbar"><div class="brand"><span class="brand-icon">票</span><div><strong>XML / OFD 发票阅读器</strong><small>本地打开 · 离线预览 · v0.4.0</small></div></div>
+<div class="actions"><button id="open-folder" class="primary">打开并授权文件夹</button><button id="open">选择多个文件</button><button id="recent" hidden>打开上次文件夹</button></div>
+<input id="file" type="file" accept=".xml,.ofd,application/xml,text/xml" multiple hidden></header>
 <main>
-<section id="empty" class="empty"><div class="file-icon">XML</div><h1>把发票放在这里</h1><p>拖入一个 XML 文件，或点击“打开 XML”</p><p class="muted">支持 EInvoice 结构的普通 / 专用电子发票通用字段<br>文件仅在本机内存中处理，不上传、不保存历史记录</p></section>
+<section class="folder-strip" aria-label="文件夹权限">
+<strong id="folder-name">尚未打开文件夹</strong><button id="folder" hidden>授权当前文件夹</button>
+<label><input id="remember" type="checkbox">记住上次文件夹</label><button id="forget" hidden>忘记文件夹</button>
+<small id="memory-note" role="status">仅在勾选后保存文件夹引用，不保存票面数据。</small></section>
 <div id="status" role="status" aria-live="polite"></div>
-<section id="viewer" hidden><div class="viewer-bar"><span id="filename"></span><span id="format"></span></div><div id="warnings" class="warnings" hidden></div><div class="paper-wrap"><article id="invoice" class="paper" aria-label="发票票面"></article></div><details class="source"><summary>查看 XML 原文与字段路径</summary><p>路径从 EInvoice 根节点开始；此视图用于核对源数据。</p><div id="fields"></div><pre id="raw"></pre></details><p class="footnote">依据 XML 数据生成的阅读视图 · 不代表税务查验或签名验证结果 · 打印时可在浏览器中关闭页眉和页脚</p></section>
-</main>
+<section id="empty" class="empty"><div class="file-icon">XML / OFD</div><h1>拖入发票或整个文件夹</h1><p>批量改名建议直接打开文件夹，一次完成授权和导入。<br>仅读取直属文件，每批最多 200 张。</p><p class="muted">本机离线处理 · 不上传发票</p></section>
+<div class="workspace">
+<section id="batch-panel" class="batch-panel" hidden aria-label="批量发票列表">
+<div class="rename-options rules"><strong>统一命名规则</strong><span>金额（必带）</span><label><input id="with-number" type="checkbox">发票号码</label><label><input id="with-type" type="checkbox">发票类别</label><label><input id="with-content" type="checkbox">内容</label>
+<output id="pattern">金额.扩展名</output></div>
+<div class="batch-top"><strong id="batch-title">文件列表</strong><button id="select-all">全选 / 取消全选</button><button id="batch-rename" class="primary" disabled>批量重命名所选</button><button id="batch-stop" hidden>停止处理</button><button id="batch-clear">清空列表</button></div>
+<p>点击行或编辑金额、内容即可切换票面。勾选只决定批量操作范围。重名自动加（2）、（3），以执行时为准。</p>
+<div class="batch-scroll" id="list-scroll"><table class="batch-table"><thead><tr><th>选择</th><th>原文件 / 预览</th><th>金额</th><th>类别 / 内容</th><th>批量新文件名</th><th>处理结果</th></tr></thead><tbody id="batch-rows"></tbody></table></div>
+<p id="batch-summary" role="status" aria-live="polite"></p><small>改名会在原目录写入新文件，校验后移除旧文件。操作期间请勿改动该目录。</small></section>
+<section id="viewer" hidden>
+<div class="rename-panel">
+<div class="rename-top"><strong id="position">当前预览</strong><button id="prev">上一张</button><button id="next">下一张</button><button id="print" disabled>打印当前票 / PDF</button><button id="clear" disabled>关闭预览</button></div>
+<div class="viewer-bar"><span id="filename"></span><span id="format"></span></div>
+<div class="rename-options single"><label>本张金额<input id="rename-amount" inputmode="decimal" placeholder="价税合计"></label><label>本张内容<input id="rename-content" maxlength="40" placeholder="可修改，最多取20字"></label><small id="amount-source"></small></div>
+<div class="rename-bottom"><span id="rename-preview"></span><button id="rename" disabled>仅重命名本张</button></div></div>
+<div id="warnings" class="warnings" hidden></div><div class="paper-wrap"><article id="invoice" class="paper" aria-label="发票票面"></article></div><details class="source"><summary>查看原文与字段路径 / OFD 文本</summary><p>此视图用于核对源数据。</p><div id="fields"></div><pre id="raw"></pre></details><p class="footnote">本地阅读视图 · 不代表税务查验或签名验证结果 · 打印时可在浏览器中关闭页眉和页脚</p></section>
+</div></main>
 <footer>本地 XML 阅读工具 <span>无需账号，无需联网</span></footer>
 <script>(function (root) {
   'use strict';
@@ -121,9 +205,336 @@
   root.Invoice = { parse, decode, money, trimDecimal, taxRate, cents, paths };
   if (typeof module !== 'undefined') module.exports = root.Invoice;
 })(typeof globalThis !== 'undefined' ? globalThis : window);
+</script><script>(function(root){
+  'use strict';
+  const same = (a,b) => a.length === b.length && a.every((v,i)=>v===b[i]);
+  function nameFor(amount, options, original) {
+    if (!/^-?\d{1,15}(?:\.\d{1,2})?$/.test(amount)) throw new Error('请输入有效的价税合计，最多两位小数。');
+    const m = Invoice.money(amount);
+    const safe = v => String(v||'').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'').trim().slice(0,20);
+    const parts=[options?.number,options?.type,options?.content].map(safe).filter(Boolean);
+    const ext = original.match(/\.(xml|ofd)$/i)?.[0].toLowerCase();
+    if (!ext) throw new Error('只支持 XML / OFD 文件。');
+    return [m,...parts].join('_') + ext;
+  }
+  function available(used,original,target) {
+    const dot=target.lastIndexOf('.'),stem=target.slice(0,dot),ext=target.slice(dot);let index=2;
+    while(used.has(target.toLowerCase())&&target.toLowerCase()!==original.toLowerCase()){target=stem+'（'+index+++'）'+ext;if(index>10000)throw new Error('同名文件过多，请调整命名选项。');}
+    return target.toLowerCase()===original.toLowerCase()?original:target;
+  }
+  async function rename(dir, file, bytes, target) {
+    const source = await dir.getFileHandle(file.name);
+    const read = async h => new Uint8Array(await (await h.getFile()).arrayBuffer());
+    if (!same(await read(source),bytes)) throw new Error('源文件与当前预览不一致，请选择正确文件夹或重新打开文件。');
+    const used=new Set();for await(const[name]of dir.entries())used.add(name.toLowerCase());
+    target=available(used,file.name,target);
+    if(file.name===target)return {name:target,unchanged:true};
+    // Browser file systems do not provide a portable atomic rename. Verify a
+    // complete copy first, then recheck the original immediately before removal.
+    const dest = await dir.getFileHandle(target,{create:true});
+    if ((await dest.getFile()).size !== 0) throw new Error('目标文件刚被其它程序创建，已停止。');
+    const writer = await dest.createWritable();
+    try { await writer.write(bytes); await writer.close(); }
+    catch(e) { try {await writer.abort();} catch {} throw new Error('写入未完成，原文件保留。请检查磁盘空间与文件夹权限。'); }
+    if (!same(await read(dest),bytes)) throw new Error('新文件校验失败，原文件保留。请检查磁盘。');
+    if (!same(await read(source),bytes)) throw new Error('原文件在操作期间发生变化，已保留两份文件，请检查后重新打开。');
+    try { await dir.removeEntry(file.name); }
+    catch { throw new Error('新文件已完整保存为 '+target+'，但无法移除旧文件；两份均已保留。'); }
+    return {name:target};
+  }
+  root.LocalFiles={same,nameFor,rename,available};
+  if(typeof module!=='undefined')module.exports=root.LocalFiles;
+})(globalThis);
+</script><script>/* Independent OFD subset renderer. No external scripts, schemas or URLs loaded. */
+(function(root){
+  'use strict';
+  const MAX=64*1024*1024, ENTRY=16*1024*1024;
+  const all=(n,k)=>Array.from(n.getElementsByTagNameNS('*',k));
+  const child=(n,k)=>Array.from(n?.children||[]).find(x=>x.localName===k);
+  const text=(n,k)=>child(n,k)?.textContent.trim()||'';
+  const nums=s=>(s||'').trim().split(/\s+/).filter(Boolean).map(Number);
+  const clean=p=>{
+    if (/[:\\\x00]/.test(p))throw Error('OFD 包含不安全的资源路径。');
+    const out=[]; for(const x of p.split('/')){if(x==='..'){if(!out.length)throw Error('OFD 资源路径越界。');out.pop();}else if(x&&x!=='.')out.push(x);}return out.join('/');
+  };
+  const resolve=(base,p)=>clean(p.startsWith('/')?p.slice(1):base.slice(0,base.lastIndexOf('/')+1)+p);
+  const crcTable=Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=(i&1)?0xedb88320^(i>>>1):i>>>1;return i>>>0;});
+  const crc=b=>{let c=0xffffffff;for(const v of b)c=crcTable[(c^v)&255]^(c>>>8);return (c^0xffffffff)>>>0;};
+  async function unzip(buffer){
+    const b=new Uint8Array(buffer),v=new DataView(b.buffer,b.byteOffset,b.byteLength);
+    const u16=p=>v.getUint16(p,true),u32=p=>v.getUint32(p,true);
+    if(b.length>MAX)throw Error('OFD 超过 64 MB 限制。');
+    let end=-1;for(let p=b.length-22;p>=Math.max(0,b.length-65557);p--)if(u32(p)===0x06054b50&&p+22+u16(p+20)===b.length){end=p;break;}
+    if(end<0)throw Error('OFD ZIP 目录损坏或格式不支持。');
+    if(u16(end+4)||u16(end+6)||u16(end+8)!==u16(end+10))throw Error('暂不支持分卷 OFD。');
+    const count=u16(end+10);let p=u32(end+16),sum=0;const entries=new Map();
+    if(count>3000||count===65535)throw Error('OFD 资源过多或使用不支持的 ZIP64 格式。');
+    for(let i=0;i<count;i++){
+      if(u32(p)!==0x02014b50)throw Error('OFD ZIP 目录不完整。');
+      const flags=u16(p+8),method=u16(p+10),hash=u32(p+16),size=u32(p+24),packed=u32(p+20),nl=u16(p+28),extra=u16(p+30),comment=u16(p+32),pos=u32(p+42);
+      const name=clean(new TextDecoder(flags&2048?'utf-8':'gb18030').decode(b.slice(p+46,p+46+nl)));p+=46+nl+extra+comment;
+      sum+=size;if(size>ENTRY||sum>MAX)throw Error('OFD 解压资源超过限制。');
+      if(flags&1)throw Error('暂不支持加密 OFD 包。');
+      if(![0,8].includes(method))throw Error('OFD 使用不支持的压缩方式。');
+      if(entries.has(name))throw Error('OFD 中出现重复资源名称。');
+      entries.set(name,{pos,packed,size,method,hash});
+    }
+    const cache=new Map();
+    async function read(name){
+      name=clean(name);if(cache.has(name))return cache.get(name);
+      const e=entries.get(name);if(!e)throw Error('OFD 缺少资源：'+name);
+      if(u32(e.pos)!==0x04034b50)throw Error('OFD ZIP 文件头错误。');
+      const start=e.pos+30+u16(e.pos+26)+u16(e.pos+28);if(start+e.packed>b.length)throw Error('OFD 文件截断。');
+      let data=b.slice(start,start+e.packed);
+      if(e.method===8){
+        let ds;try{ds=new DecompressionStream('deflate-raw');}catch{throw Error('请使用较新版本 Edge / Chrome 打开 OFD。');}
+        const reader=new Blob([data]).stream().pipeThrough(ds).getReader(),chunks=[];let length=0;
+        try{while(true){const {done,value}=await reader.read();if(done)break;length+=value.length;if(length>e.size||length>ENTRY){await reader.cancel();throw Error('OFD 解压大小异常。');}chunks.push(value);}}finally{reader.releaseLock();}
+        data=new Uint8Array(length);let at=0;for(const c of chunks){data.set(c,at);at+=c.length;}
+      }
+      if(data.length!==e.size||crc(data)!==e.hash)throw Error('OFD 资源完整性校验失败：'+name);
+      cache.set(name,data);return data;
+    }
+    async function xml(name){
+      const s=Invoice.decode(await read(name));if(/<!\s*(DOCTYPE|ENTITY)\b/i.test(s))throw Error('拒绝 OFD 中的 DTD / 实体声明。');
+      const d=new DOMParser().parseFromString(s,'application/xml');if(all(d,'parsererror').length)throw Error('OFD XML 解析失败：'+name);return d;
+    }
+    return {entries,read,xml};
+  }
+  function deltas(s){
+    const tokens=(s||'').trim().split(/\s+/),out=[];
+    for(let i=0;i<tokens.length;i++){if(tokens[i]==='g'){const count=Number(tokens[++i]),val=Number(tokens[++i]);if(!Number.isInteger(count)||count<0||count>10000||!Number.isFinite(val))throw Error('OFD 字距异常。');for(let j=0;j<count;j++)out.push(val);}else if(tokens[i])out.push(Number(tokens[i]));}
+    if(out.some(n=>!Number.isFinite(n)))throw Error('OFD 字距异常。');return out;
+  }
+  function pathData(s){
+    if(!/^[\s\d.eE+\-MLQBACS]+$/.test(s))throw Error('暂不支持的 OFD 路径命令。');
+    // OFD B = SVG cubic C; OFD C = close path Z.
+    return s.replace(/[BC]/g,c=>c==='B'?'C':'Z');
+  }
+  async function parse(buffer){
+    const zip=await unzip(buffer),ofd=await zip.xml('OFD.xml');
+    const bodies=all(ofd,'DocBody');if(!bodies.length)throw Error('OFD 缺少文档。');
+    const docPath=clean(text(bodies[0],'DocRoot')),doc=await zip.xml(docPath),common=all(doc,'CommonData')[0];
+    const pages=all(doc,'Pages')[0];if(!pages)throw Error('OFD 没有页面。');
+    const refs=Array.from(pages.children);if(refs.length>100)throw Error('OFD 超过 100 页限制。');
+    const result={zip,docPath,pages:[],resources:new Map(),templates:new Map(),warnings:new Set(),total:'',number:'',amountSource:'',texts:[],urls:[],fonts:[]};
+    if(bodies.length>1)result.warnings.add('此文件包含多文档，当前只展示第一份文档。');
+    for(const n of [...all(common,'PublicRes'),...all(common,'DocumentRes')]){
+      const loc=resolve(docPath,n.textContent.trim()),r=await zip.xml(loc),base=r.documentElement.getAttribute('BaseLoc')||'.';
+      for(const node of all(r,'Font').concat(all(r,'MultiMedia'),all(r,'DrawParam'),all(r,'CompositeGraphicUnit'))){
+        const id=node.getAttribute('ID');result.resources.set(id,{node,base:resolve(loc,base+'/placeholder')});
+      }
+    }
+    for(const n of all(common,'TemplatePage'))result.templates.set(n.getAttribute('ID'),resolve(docPath,n.getAttribute('BaseLoc')));
+    for(const n of refs){const loc=resolve(docPath,n.getAttribute('BaseLoc')),page=await zip.xml(loc);const box=nums(text(all(page,'Area')[0],'PhysicalBox')||text(all(common,'PageArea')[0],'PhysicalBox'));
+      if(box.length!==4||box.some(n=>!Number.isFinite(n))||box[2]<=0||box[3]<=0||box[2]>2000||box[3]>2000)throw Error('OFD 页面尺寸无效。');
+      result.pages.push({doc:page,box,id:n.getAttribute('ID')});result.texts.push(...all(page,'TextCode').map(x=>x.textContent));
+    }
+    // Read only document-referenced structured invoice data, never signatures.
+    const candidates=[];
+    for(const n of all(doc,'Attachments')){
+      const loc=resolve(docPath,n.textContent.trim());const a=await zip.xml(loc);
+      for(const entry of all(a,'Attachment')){const p=resolve(loc,text(entry,'FileLoc'));if(/\.xml$/i.test(p))candidates.push(p);}
+    }
+    for(const n of all(doc,'CustomTags')){
+      const loc=resolve(docPath,n.textContent.trim()),a=await zip.xml(loc);
+      for(const entry of all(a,'FileLoc'))candidates.push(resolve(loc,entry.textContent.trim()));
+    }
+    const totals=[];
+    for(const n of all(bodies[0],'CustomData')){
+      if(n.getAttribute('Name')==='价税合计'&&/^-?\d+(\.\d{1,2})?$/.test(n.textContent.trim()))totals.push(n.textContent.trim());
+      if(n.getAttribute('Name')==='发票号码')result.number=n.textContent.trim();
+    }
+    for(const loc of candidates){
+      try{const d=await zip.xml(loc);if(d.documentElement.localName==='EInvoice'){
+          const readValue=node=>{
+            if(!node)return '';const refs=all(node,'ObjectRef');if(!refs.length)return node.textContent.trim();
+            return refs.map(ref=>{const page=result.pages.find(p=>p.id===ref.getAttribute('PageRef'));const obj=page&&all(page.doc,'TextObject').find(n=>n.getAttribute('ID')===ref.textContent.trim());return obj?all(obj,'TextCode').map(n=>n.textContent).join(''):'';}).join('');
+          };
+          const amount=readValue(all(d,'TotalTax-includedAmount')[0]).replace(/[¥￥,\s]/g,'');
+          if(/^-?\d+(\.\d{1,2})?$/.test(amount))totals.push(amount);
+          result.number ||= readValue(all(d,'InvoiceNumber')[0])||readValue(all(d,'EIid')[0]);
+          result.type=readValue(child(all(d,'GeneralOrSpecialVAT')[0],'LabelName'));result.content=readValue(all(d,'ItemName')[0]);
+        }
+        else {for(const name of ['TotalTax-includedAmount','TaxInclusiveAmount','TaxInclusiveTotalAmount','TotalAmountWithTax','TotalTaxIncludedAmount','Fare'])for(const x of all(d,name))if(/^-?\d+(\.\d{1,2})?$/.test(x.textContent.trim()))totals.push(x.textContent.trim());
+          for(const name of ['ElectronicInvoiceRailwayETicketNumber','InvoiceNumber','InvoiceNo'])result.number ||= all(d,name)[0]?.textContent.trim()||'';}
+      }catch{result.warnings.add('部分结构化附件未能读取，金额请人工核对。');}
+    }
+    const values=[...new Set(totals.filter(x=>Invoice.cents(x)!==null).map(Invoice.money))];
+    if(values.length===1){result.total=values[0];result.amountSource='OFD 结构化附件';}else if(values.length>1)result.warnings.add('OFD 中存在不同的金额字段，请人工核对总金额。');
+    result.number ||= result.texts.join(' ').match(/(?:发票号码|发票编号)[:：\s]*(\d{20}|\d{8})/)?.[1]||'';
+    for(const n of all(doc,'Annotations')){
+      try{const loc=resolve(docPath,n.textContent.trim()),a=await zip.xml(loc);for(const ref of all(a,'Page')){const page=result.pages.find(p=>p.id===ref.getAttribute('PageID'));if(page&&text(ref,'FileLoc'))page.annotations=await zip.xml(resolve(loc,text(ref,'FileLoc')));}}
+      catch{result.warnings.add('部分批注未能读取。');}
+    }
+    result.warnings.add('OFD 为本地版式预览；签名印章、复杂字形、裁剪及渐变可能未完整呈现，请核对原件。');
+    return result;
+  }
+  const svgNS='http://www.w3.org/2000/svg';
+  function svg(tag,attrs={}){const n=document.createElementNS(svgNS,tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,String(v));return n;}
+  function color(n,k,fallback){const c=child(n,k);if(!c)return fallback;const v=nums(c.getAttribute('Value'));if(v.length===1)return `rgb(${v[0]},${v[0]},${v[0]})`;if(v.length===3)return `rgb(${v.join(',')})`;return fallback;}
+  async function render(m,container){
+    let objects=0;
+    async function draw(node,parent,depth=0){
+      if(depth>30||++objects>50000)throw Error('OFD 图形复杂度超过限制。');
+      const kind=node.localName,box=nums(node.getAttribute('Boundary')),ctm=nums(node.getAttribute('CTM'));
+      const g=svg('g');if(box.length===4)g.setAttribute('transform',`translate(${box[0]} ${box[1]})`);parent.append(g);
+      const inner=svg('g');if(ctm.length===6&&ctm.every(Number.isFinite))inner.setAttribute('transform',`matrix(${ctm.join(' ')})`);g.append(inner);
+      const param=m.resources.get(node.getAttribute('DrawParam'))?.node;
+      if(kind==='TextObject'){
+        const size=Number(node.getAttribute('Size'))||3.5,resource=m.resources.get(node.getAttribute('Font'));
+        const font=resource?.node.getAttribute('FamilyName')||resource?.node.getAttribute('FontName')||'SimSun';
+        if(resource&&text(resource.node,'FontFile'))m.warnings.add('嵌入字体暂使用本机替代字体，字形可能不同。');
+        for(const code of all(node,'TextCode')){
+          const t=svg('text',{'font-size':size,'font-family':font.replace(/[^\w\u4e00-\u9fff -]/g,'')+', SimSun, serif',fill:color(node,'FillColor',color(param,'FillColor','black')),'xml:space':'preserve'});
+          if(node.getAttribute('Weight'))t.setAttribute('font-weight',node.getAttribute('Weight'));
+          const chars=Array.from(code.textContent),dx=deltas(code.getAttribute('DeltaX')),dy=deltas(code.getAttribute('DeltaY'));let x=Number(code.getAttribute('X'))||0,y=Number(code.getAttribute('Y'))||0;
+          if(!dx.length&&!dy.length){t.setAttribute('x',x);t.setAttribute('y',y);t.textContent=code.textContent;}else{
+            chars.forEach((c,i)=>{if(i){x+=dx[i-1]??dx[dx.length-1]??size;y+=dy[i-1]??0;}const span=svg('tspan',{x,y});span.textContent=c;t.append(span);});
+          }
+          inner.append(t);
+        }
+        if(all(node,'CGTransform').length)m.warnings.add('检测到自定义字形映射，当前使用文本替代。');
+      }else if(kind==='PathObject'){
+        try{inner.append(svg('path',{d:pathData(text(node,'AbbreviatedData')),fill:node.getAttribute('Fill')==='true'?color(node,'FillColor',color(param,'FillColor','black')):'none',stroke:node.getAttribute('Stroke')==='false'?'none':color(node,'StrokeColor',color(param,'StrokeColor','black')),'stroke-width':node.getAttribute('LineWidth')||param?.getAttribute('LineWidth')||0.25}));}catch{m.warnings.add('部分路径命令未支持。');}
+      }else if(kind==='ImageObject'){
+        const r=m.resources.get(node.getAttribute('ResourceID'));if(!r){m.warnings.add('部分图片资源缺失。');return;}
+        const p=resolve(r.base,text(r.node,'MediaFile')),data=await m.zip.read(p);
+        const mime=data[0]===137&&data[1]===80?'image/png':data[0]===255&&data[1]===216?'image/jpeg':null;
+        if(!mime){m.warnings.add('部分图片格式不支持（目前支持 PNG/JPEG）。');return;}
+        const url=URL.createObjectURL(new Blob([data],{type:mime}));m.urls.push(url);
+        inner.append(svg('image',{href:url,x:0,y:0,width:ctm.length===6?1:box[2],height:ctm.length===6?1:box[3],preserveAspectRatio:'none'}));
+      }else if(kind==='CompositeObject'){
+        const r=m.resources.get(node.getAttribute('ResourceID'));if(r)for(const c of r.node.children)await draw(c,inner,depth+1);else m.warnings.add('部分组合图形资源缺失。');
+      }else if(['Content','Layer','PageBlock','CompositeGraphicUnit','Appearance'].includes(kind))for(const c of node.children)await draw(c,inner,depth+1);
+    }
+    for(const page of m.pages){
+      const [x,y,w,h]=page.box,canvas=svg('svg',{viewBox:`${x} ${y} ${w} ${h}`,width:w+'mm',height:h+'mm',role:'img','aria-label':'OFD 原始版式页面'});canvas.classList.add('ofd-page');
+      async function templates(foreground){for(const ref of all(page.doc,'Template')){if((ref.getAttribute('ZOrder')==='Foreground')!==foreground)continue;const p=m.templates.get(ref.getAttribute('TemplateID'));if(p){const d=await m.zip.xml(p);const c=all(d,'Content')[0];if(c)await draw(c,canvas);}}}
+      await templates(false);const c=all(page.doc,'Content')[0];if(c)await draw(c,canvas);await templates(true);if(page.annotations)for(const a of all(page.annotations,'Appearance'))await draw(a,canvas);container.append(canvas);
+    }
+    return m;
+  }
+  function dispose(m){for(const u of m?.urls||[])URL.revokeObjectURL(u);}
+  root.OFD={unzip,parse,render,dispose,resolve,deltas,pathData};
+  if(typeof module!=='undefined')module.exports=root.OFD;
+})(globalThis);
+</script><script>(function(root){
+  'use strict';
+  async function fingerprint(bytes){return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');}
+  async function inspect(file){
+    const ofd=/\.ofd$/i.test(file.name),limit=(ofd?64:10)*1024*1024;
+    if(!/\.(xml|ofd)$/i.test(file.name))throw Error('不支持此格式');
+    if(file.size>limit)throw Error('文件大小超过限制');
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    const signature=await fingerprint(bytes);
+    if(ofd){
+      const m=await OFD.parse(bytes);
+      return {signature,amount:m.total,number:m.number,type:m.type||(m.texts.join('').includes('铁路')?'铁路电子客票':'OFD发票'),content:m.content||'',note:m.amountSource||'请核对并补填金额'};
+    }
+    const m=Invoice.parse(Invoice.decode(bytes));
+    return {signature,amount:m.total,number:m.number,type:m.type,content:m.items[0]?.ItemName||'',note:'XML 价税合计'};
+  }
+  function target(item,options){return LocalFiles.nameFor(item.amount.trim(),{number:options.number?item.number:'',type:options.type?item.type:'',content:options.content?item.content:''},item.file.name);}
+  async function run(items,dir,options,control={}){
+    const result={renamed:0,unchanged:0,skipped:0,failed:0,cancelled:0};
+    const pending=items.filter(i=>(control.single||i.selected)&&!['done','unchanged'].includes(i.state));
+    for(let index=0;index<pending.length;index++){
+      if(control.cancelled?.()){result.cancelled=pending.length-index;break;}
+      const item=pending[index];
+      try{
+        if(item.error)throw Error('解析失败：'+item.error);
+        let name;try{name=target(item,options);}catch(e){item.state='skipped';item.message='跳过：'+e.message;result.skipped++;continue;}
+        item.state='running';item.message='正在处理';control.onUpdate?.(item,index,pending.length);
+        const bytes=new Uint8Array(await item.file.arrayBuffer());
+        if(item.signature&&await fingerprint(bytes)!==item.signature)throw Error('文件在识别后发生变化，请重新导入并核对金额。');
+        if(item.handle&&!await (await dir.getFileHandle(item.file.name)).isSameEntry(item.handle))throw Error('文件位置已变化，请重新导入。');
+        const renamed=await LocalFiles.rename(dir,item.file,bytes,name);
+        item.previousName=item.file.name;item.lastTarget=name;
+        item.newName=renamed.name;item.state=renamed.unchanged?'unchanged':'done';item.message=renamed.unchanged?'名称未变化':'已重命名';
+        result[renamed.unchanged?'unchanged':'renamed']++;
+        // A refresh failure must not turn a completed rename into a retry of
+        // the old filename, which may no longer exist.
+        try{const handle=await dir.getFileHandle(renamed.name);item.file=await handle.getFile();if(item.handle)item.handle=handle;}catch{item.message+='（重新预览请再次导入文件）';item.refreshFailed=true;}
+      }catch(e){item.state='failed';item.message=e.name==='NotFoundError'?'源文件夹找不到此文件':e.message;result.failed++;}
+      finally{control.onUpdate?.(item,index+1,pending.length);}
+    }
+    return result;
+  }
+  root.InvoiceBatch={inspect,target,run};if(typeof module!=='undefined')module.exports=root.InvoiceBatch;
+})(globalThis);
+</script><script>const InvoiceFolders=(()=>{
+  'use strict';
+  const supported=name=>/\.(xml|ofd)$/i.test(name);
+  const mode={mode:'readwrite'};
+  async function access(dir,ask=false){
+    if(!dir.queryPermission)return true;
+    if(await dir.queryPermission(mode)==='granted')return true;
+    return ask && await dir.requestPermission(mode)==='granted';
+  }
+  async function scan(dir){
+    const files=[],names=[];
+    for await(const handle of dir.values()){
+      if(!supported(handle.name))continue;
+      names.push(handle.name);
+      if(handle.kind!=='file')continue;
+      if(files.length===200)throw Error('这个目录超过 200 张发票，请选择多个文件分批导入。');
+      files.push({file:await handle.getFile(),handle});
+    }
+    if(!files.length)throw Error('该文件夹没有 XML / OFD 文件，未扫描子目录。');
+    files.sort((a,b)=>a.file.name.localeCompare(b.file.name,'zh-CN',{numeric:true}));
+    return {files:files.map(i=>i.file),handles:files.map(i=>i.handle),names,dir};
+  }
+  async function matches(dir,files,handles){
+    if(!dir || !files.length || !await access(dir))return false;
+    const seen=new Set();
+    for(let i=0;i<files.length;i++){
+      const file=files[i],key=file.name.toLowerCase();
+      if(seen.has(key))return false;
+      seen.add(key);
+      const member=await dir.getFileHandle(file.name);
+      if(handles[i]){
+        if(!await member.isSameEntry(handles[i]))return false;
+      }else{
+        const source=await member.getFile();
+        if(source.size!==file.size || source.lastModified!==file.lastModified)return false;
+      }
+    }
+    return true;
+  }
+  async function names(dir){
+    const list=[];
+    for await(const name of dir.keys())if(supported(name))list.push(name);
+    return list;
+  }
+  // Store one directory handle only. Never store invoice bytes, metadata or filenames.
+  function memory(action,value){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open('local-invoice-reader-folders',1);
+      req.onupgradeneeded=()=>req.result.createObjectStore('folders');
+      req.onerror=()=>reject(req.error);
+      req.onsuccess=()=>{
+        const db=req.result;
+        try{
+          const tx=db.transaction('folders',action==='get'?'readonly':'readwrite');
+          const store=tx.objectStore('folders');
+          const op=action==='get'?store.get('last'):action==='set'?store.put(value,'last'):store.delete('last');
+          tx.oncomplete=()=>resolve(op.result);
+          tx.onabort=()=>reject(tx.error);
+        }catch(e){reject(e);}
+        finally{db.close();}
+      };
+    });
+  }
+  return {access,scan,matches,names,memory,supported};
+})();
 </script><script>'use strict';
 const $ = id => document.getElementById(id);
 let loadId = 0;
+let current=null, sourceFolder=null, renaming=false;
+let batchItems=[],batchBusy=false,batchStop=false;
+const busy=()=>renaming||batchBusy||folderTask;
+const namingOptions=()=>({number:$('with-number').checked,type:$('with-type').checked,content:$('with-content').checked});
 function el(tag, text, cls) {
   const n = document.createElement(tag); if (text !== undefined) n.textContent = text;
   if (cls) n.className = cls; return n;
@@ -160,34 +571,366 @@ function render(m) {
   const fields=el('table',undefined,'field-table');
   for (const f of m.fields) { const r=el('tr');r.append(el('td',f.path),el('td',f.value || '（空）'));fields.append(r); } $('fields').replaceChildren(fields);
 }
-async function openFile(file) {
+async function openFile(file, entry=null) {
+  if(busy())return;
   const id = ++loadId;
+  if(current?.ofd)OFD.dispose(current.ofd);
+  current=null;pendingEntry=entry;highlight();$('rename').disabled=true;$('print').disabled=true;
+  $('viewer').classList.add('loading');
+  $('viewer').setAttribute?.('aria-busy','true');
   $('status').textContent='';
+  let ofdModel=null;
   try {
-    if (!file || !/\.xml$/i.test(file.name)) throw new Error('请选择一个 .xml 文件。');
-    if (file.size > 10 * 1024 * 1024) throw new Error('文件超过 10 MB 限制。');
-    const xml = Invoice.decode(await file.arrayBuffer());
+    if (!file || !/\.(xml|ofd)$/i.test(file.name)) throw new Error('请选择一个 XML 或 OFD 文件。');
+    const isOfd=/\.ofd$/i.test(file.name),limit=isOfd?64:10;
+    if (file.size > limit * 1024 * 1024) throw new Error('文件超过 '+limit+' MB 限制。');
+    const bytes=new Uint8Array(await file.arrayBuffer());
     if (id !== loadId) return;
-    const model = Invoice.parse(xml); render(model);
-    $('raw').textContent=xml; $('filename').textContent=file.name;
-    $('format').textContent=['EInvoice',model.version && 'v'+model.version,model.items.length+' 条明细'].filter(Boolean).join(' · ');
+    $('invoice').replaceChildren();$('invoice').classList.remove('ofd-document');$('fields').replaceChildren();
+    let total='',number='',type='',content='',amountSource='';
+    if(isOfd){
+      ofdModel=await OFD.parse(bytes);const container=el('div',undefined,'ofd-document');await OFD.render(ofdModel,container);
+      if(id!==loadId){OFD.dispose(ofdModel);return;}
+      $('invoice').classList.add('ofd-document');$('invoice').replaceChildren(...Array.from(container.children));
+      total=ofdModel.total;number=ofdModel.number;type=ofdModel.type||(ofdModel.texts.join('').includes('铁路')?'铁路电子客票':'OFD发票');content=ofdModel.content||'';
+      amountSource=ofdModel.amountSource||'未可靠识别总金额，请核对票面后输入金额。';
+      $('raw').textContent=ofdModel.texts.join('\n');$('format').textContent='OFD · '+ofdModel.pages.length+' 页';
+      $('warnings').replaceChildren(...Array.from(ofdModel.warnings,w=>el('p',w)));$('warnings').hidden=!ofdModel.warnings.size;
+    }else{
+      const xml=Invoice.decode(bytes),model=Invoice.parse(xml);render(model);
+      total=model.total;number=model.number;type=model.type;content=model.items[0]?.ItemName||'';amountSource='XML 价税合计字段';
+      $('raw').textContent=xml;$('format').textContent=['EInvoice',model.version&&'v'+model.version,model.items.length+' 条明细'].filter(Boolean).join(' · ');
+    }
+    current={file,bytes,total,number,type,ofd:ofdModel,entry};pendingEntry=null;highlight();
+    if(entry){total=entry.amount;content=entry.content;}
+    $('rename-amount').value=/^-?\d+(\.\d{1,2})?$/.test(total)?Invoice.money(total):'';$('rename-content').value=content;
+    if(entry)$('rename-amount').value=entry.amount;
+    $('amount-source').textContent=amountSource;$('filename').textContent=file.name;updateName();
     $('empty').hidden=true;$('viewer').hidden=false;$('print').disabled=false;$('clear').disabled=false;
-    document.title=(model.number || file.name)+' · XML 发票阅读器';
-  } catch(e) { if (id === loadId) { closeInvoice(false); $('status').textContent=e.message; } }
-  finally { if (id === loadId) $('file').value=''; }
+    document.title=(number || file.name)+' · XML / OFD 发票阅读器';
+  } catch(e) { if(ofdModel)OFD.dispose(ofdModel);if (id === loadId) { closeInvoice(false); $('status').textContent=e.message; } }
+  finally { if (id === loadId) { $('file').value='';endLoading(); } }
 }
-function closeInvoice(reset=true) {
-  ++loadId;
+function endLoading(){
+  $('viewer').classList.remove('loading');
+  $('viewer').setAttribute?.('aria-busy','false');
+}
+function closeInvoice(reset=true){
+  if(busy())return;
+  ++loadId; pendingEntry=null;endLoading();
+  if(current?.ofd)OFD.dispose(current.ofd);
+  current=null;
   $('file').value='';
-  $('viewer').hidden=true;$('empty').hidden=false;$('print').disabled=true;$('clear').disabled=true;
-  for (const id of ['invoice','fields','raw','filename','format','warnings']) $(id).replaceChildren();
+  $('viewer').hidden=true;$('empty').hidden=!!batchItems.length;
+  $('print').disabled=$('clear').disabled=$('rename').disabled=true;
+  for(const id of ['invoice','fields','raw','filename','format','warnings','rename-preview'])$(id).replaceChildren();
   document.title='本地 XML 发票阅读器';if(reset)$('status').textContent='';
+  highlight();
 }
-$('open').addEventListener('click',()=>$('file').click());
-$('file').addEventListener('change',e=>{if(e.target.files[0])openFile(e.target.files[0]);});
-$('print').addEventListener('click',()=>window.print());$('clear').addEventListener('click',()=>closeInvoice());
+let pendingEntry=null, rows=[], folderNames=[], folderTask=false, recentDir=null, candidate=null;
+const viewable=item=>item&&!item.error&&!item.refreshFailed;
+const finished=item=>['done','unchanged'].includes(item.state);
+const loadedNames=()=>new Set([...folderNames,...batchItems.map(i=>i.newName||i.file.name)].map(n=>n.toLowerCase()));
+function highlight(){
+  const active=pendingEntry||current?.entry;
+  for(const row of rows){
+    const on=active===row.item;
+    row.tr.className=on?'active':'';
+    row.preview.setAttribute?.('aria-current',String(on));
+    row.badge.hidden=!on;
+  }
+  const valid=batchItems.filter(viewable),index=valid.indexOf(active);
+  $('position').textContent=index<0?'当前预览':'当前预览 · '+(index+1)+' / '+valid.length;
+  $('prev').disabled=busy()||index<=0;
+  $('next').disabled=busy()||index<0||index>=valid.length-1;
+}
+function activate(item,scroll=false){
+  if(busy()||!viewable(item))return;
+  if(scroll)rows.find(r=>r.item===item)?.tr.scrollIntoView?.({block:'nearest'});
+  if((pendingEntry||current?.entry)!==item)return openFile(item.file,item);
+}
+function step(direction){
+  const valid=batchItems.filter(viewable),index=valid.indexOf(pendingEntry||current?.entry);
+  if(index>=0)return activate(valid[index+direction],true);
+}
+$('prev').addEventListener('click',()=>step(-1));
+$('next').addEventListener('click',()=>step(1));
+function updateName(){
+  $('rename').disabled=true;
+  if(!current)return;
+  try{
+    const item=current.entry||{...current,amount:$('rename-amount').value,content:$('rename-content').value};
+    const target=LocalFiles.available(loadedNames(),item.file.name,InvoiceBatch.target(item,namingOptions()));
+    $('rename-preview').textContent='仅改本张 → '+target;
+    $('rename').disabled=busy()||!sourceFolder||!viewable(item)||finished(item);
+  }catch(e){$('rename-preview').textContent=e.message;}
+}
+function refreshPlan(){
+  const options=namingOptions(),used=loadedNames();
+  $('pattern').textContent=['金额',options.number&&'发票号码',options.type&&'类别',options.content&&'内容'].filter(Boolean).join('_')+'.扩展名';
+  let selected=0,count=0;
+  for(const {item,target,message} of rows){
+    if(item.selected)selected++;
+    message.textContent=item.message||item.note||'待处理';
+    if(item.error){target.textContent='无法处理';continue;}
+    if(finished(item)){target.textContent=item.newName||item.file.name;continue;}
+    if(!item.selected){target.textContent='未勾选';continue;}
+    count++;
+    try{
+      const name=LocalFiles.available(used,item.file.name,InvoiceBatch.target(item,options));
+      used.delete(item.file.name.toLowerCase());used.add(name.toLowerCase());
+      target.textContent=name;
+    }catch{target.textContent='请核对金额';}
+  }
+  $('batch-title').textContent='文件列表 · '+batchItems.length+' 张 · 已选 '+selected+' 张';
+  $('batch-rename').disabled=busy()||!sourceFolder||!count;
+  $('batch-rename').textContent='批量重命名（'+count+'）';
+  updateName();
+}
+function edit(item,amount,content){
+  if(!viewable(item)||busy())return;
+  if(item.amount!==amount||item.content!==content){
+    item.amount=amount;item.content=content;item.state='ready';item.message='已修改，待处理';
+  }
+  refreshPlan();
+}
+for(const id of ['rename-amount','rename-content'])$(id).addEventListener('input',()=>{
+  if(busy())return;
+  const row=rows.find(r=>r.item===current?.entry);
+  if(!row)return updateName();
+  row.amount.value=$('rename-amount').value;row.content.value=$('rename-content').value;
+  edit(row.item,row.amount.value,row.content.value);
+});
+for(const id of ['with-number','with-type','with-content'])$(id).addEventListener('input',()=>{
+  if(busy())return;
+  for(const item of batchItems){
+    if(!finished(item)||item.refreshFailed)continue;
+    try{
+      const target=InvoiceBatch.target(item,namingOptions());
+      if(item.lastTarget!==target){item.state='ready';item.message='命名规则已修改，待处理';}
+    }catch{}
+  }
+  refreshPlan();
+});
+function showFolder(){
+  $('folder-name').textContent=sourceFolder?'已授权 · '+sourceFolder.name:
+    candidate?'待授权 · '+candidate.name:batchItems.length?'仅预览 · 改名前请授权源文件夹':'尚未打开文件夹';
+  $('folder').hidden=!batchItems.some(viewable)||!!sourceFolder;
+  $('folder').textContent=candidate?'允许读写':'授权当前文件夹';
+  $('recent').hidden=!recentDir;
+  $('recent').textContent='打开上次文件夹'+(recentDir?' · '+recentDir.name:'');
+  $('forget').hidden=!recentDir;
+}
+function lockControls(value){
+  for(const id of ['open','open-folder','recent','clear','folder','rename','batch-clear','select-all','with-number','with-type','with-content','rename-amount','rename-content','remember','forget'])$(id).disabled=value;
+  $('print').disabled=$('clear').disabled=value||!current;
+  $('batch-stop').hidden=!batchBusy;$('batch-stop').disabled=!batchBusy;
+  showFolder();highlight();refreshPlan();
+}
+function drawBatch(){
+  $('batch-panel').hidden=!batchItems.length;
+  $('empty').hidden=!!batchItems.length||!!current;
+  rows=batchItems.map(item=>{
+    const tr=el('tr'),pick=el('input');pick.type='checkbox';pick.checked=item.selected;
+    pick.disabled=busy()||!!item.error;pick.setAttribute?.('aria-label','选择 '+item.file.name);
+    pick.addEventListener('change',()=>{if(busy())return;item.selected=pick.checked;refreshPlan();});
+    const select=el('td');select.append(pick);
+    const file=el('td'),preview=el('button',item.newName||item.file.name,'file-button'),badge=el('span','预览中','view-badge');
+    preview.disabled=busy()||!viewable(item);preview.addEventListener('click',()=>activate(item));file.append(preview,badge);
+    const amount=el('input');amount.value=item.amount;amount.inputMode='decimal';
+    const amountCell=el('td');amountCell.append(amount);
+    const content=el('input');content.value=item.content;content.maxLength=40;
+    const contentCell=el('td');contentCell.append(el('div',item.type),content);
+    const target=el('td'),message=el('td');
+    for(const input of [amount,content]){
+      input.disabled=busy()||!viewable(item);input.setAttribute?.('aria-label',(input===amount?'金额 ':'内容 ')+item.file.name);
+      input.addEventListener('focus',()=>activate(item));
+      input.addEventListener('input',()=>{
+        if(current?.entry===item){$('rename-amount').value=amount.value;$('rename-content').value=content.value;}
+        edit(item,amount.value,content.value);
+      });
+    }
+    tr.addEventListener('click',e=>{if(![pick,select,preview].includes(e.target))activate(item);});
+    tr.append(select,file,amountCell,contentCell,target,message);
+    return {tr,item,amount,content,target,message,preview,badge};
+  });
+  $('batch-rows').replaceChildren(...rows.map(r=>r.tr));
+  showFolder();highlight();refreshPlan();
+}
+let memoryVersion=0;
+async function remember(){
+  const version=++memoryVersion,dir=$('remember').checked?sourceFolder:null;
+  if($('remember').checked&&!dir){$('memory-note').textContent='授权后将记住该文件夹。';return;}
+  try{
+    await InvoiceFolders.memory(dir?'set':'delete',dir);
+    if(version!==memoryVersion)return;
+    recentDir=dir;showFolder();
+    $('memory-note').textContent=dir?'已在本机记住文件夹，下次可直接打开。':'已清除记忆。浏览器权限可在浏览器设置中管理。';
+  }catch{
+    if(version!==memoryVersion)return;
+    $('remember').checked=!!recentDir;
+    $('memory-note').textContent=dir?'浏览器无法保存新目录，当前仍可使用。':'清除失败，请在浏览器中清除本地存储。';
+  }
+}
+$('remember').addEventListener('change',remember);
+$('forget').addEventListener('click',()=>{$('remember').checked=false;return remember();});
+if(typeof indexedDB!=='undefined')InvoiceFolders.memory('get').then(dir=>{
+  if(memoryVersion||!dir)return;
+  recentDir=dir;$('remember').checked=true;showFolder();
+  $('memory-note').textContent='只记住最近一次授权的目录，不保存发票数据。';
+}).catch(()=>{$('memory-note').textContent='本浏览器未提供目录记忆，可手动打开文件夹。';});
+async function importFiles(files,context={}){
+  if(busy())return;
+  const supported=Array.from(files).filter(f=>InvoiceFolders.supported(f.name));
+  if(!supported.length){$('status').textContent='请选择 XML / OFD 文件。';return;}
+  if(supported.length>200){$('status').textContent='每批最多 200 个文件，请分批导入。';return;}
+  if(supported.reduce((n,f)=>n+f.size,0)>512*1024*1024){$('status').textContent='一批文件总大小最多 512 MB，请分批处理。';return;}
+  const handles=context.handles||[],previous=sourceFolder;
+  closeInvoice();batchItems=[];batchBusy=true;batchStop=false;
+  sourceFolder=context.dir||null;candidate=context.candidate||null;folderNames=context.names||[];
+  drawBatch();lockControls(true);
+  try{
+    if(!sourceFolder&&!candidate&&handles.length){
+      for(const dir of new Set([previous,recentDir])){
+        if(!dir)continue;
+        try{
+          if(await InvoiceFolders.matches(dir,supported,handles)){
+            folderNames=await InvoiceFolders.names(dir);sourceFolder=dir;break;
+          }
+        }catch{}
+      }
+    }
+    if(sourceFolder&&$('remember').checked&&sourceFolder!==recentDir)await remember();
+    for(let i=0;i<supported.length;i++){
+      if(batchStop)break;
+      const item={file:supported[i],handle:handles[i],amount:'',number:'',type:'',content:'',selected:true,state:'ready',message:''};
+      try{Object.assign(item,await InvoiceBatch.inspect(item.file));}
+      catch(e){item.error=e.message;item.state='failed';item.message='解析失败：'+e.message;item.selected=false;}
+      batchItems.push(item);$('batch-summary').textContent='已识别 '+(i+1)+' / '+supported.length;
+      if(!i||i%10===9)drawBatch();
+      await new Promise(r=>setTimeout(r,0));
+    }
+  }finally{batchBusy=false;lockControls(false);drawBatch();$('file').value='';}
+  $('list-scroll').scrollTop=0;
+  $('batch-summary').textContent='已导入 '+batchItems.length+' 张，点击任意有效行查看票面。'+(batchStop?' 已停止导入。':'');
+  const first=batchItems.find(viewable);if(first)await openFile(first.file,first);
+}
+const pickerId='local-invoices';
+const notSupported='请用新版桌面 Edge 或 Chrome 授权目录，或选择文件进行预览。';
+function chooseDir(startIn){
+  if(!window.showDirectoryPicker)throw Error(notSupported);
+  return window.showDirectoryPicker({id:pickerId,mode:'readwrite',...(startIn?{startIn}:{})});
+}
+async function folderAction(action){
+  if(busy())return;
+  folderTask=true;lockControls(true);drawBatch();$('status').textContent='';
+  let data;
+  try{data=await action();}
+  catch(e){
+    if(e.name!=='AbortError')$('status').textContent=e.name==='NotFoundError'?'目录或源文件不存在，请重新选择。':e.message;
+  }finally{folderTask=false;lockControls(false);drawBatch();}
+  if(data)await importFiles(data.files,data);
+}
+async function openDirectory(dir){
+  if(!await InvoiceFolders.access(dir,true))throw Error('未获得读写权限，请重新打开并授权文件夹。');
+  return InvoiceFolders.scan(dir);
+}
+$('open-folder').addEventListener('click',()=>folderAction(async()=>openDirectory(await chooseDir())));
+$('recent').addEventListener('click',()=>folderAction(()=>openDirectory(recentDir)));
+$('folder').addEventListener('click',()=>folderAction(async()=>{
+  const dir=candidate||await chooseDir(batchItems[0]?.handle);
+  if(!await InvoiceFolders.access(dir,true))throw Error('未获得读写权限，可重新打开并授权文件夹。');
+  const items=batchItems.filter(viewable);
+  if(!await InvoiceFolders.matches(dir,items.map(i=>i.file),items.map(i=>i.handle)))
+    throw Error('目录与这一批文件不符。请确认发票来自同一文件夹，或直接拖入整个目录。');
+  folderNames=await InvoiceFolders.names(dir);sourceFolder=dir;candidate=null;
+  if($('remember').checked)await remember();
+}));
+async function fromHandles(handles){
+  const selected=handles.filter(h=>h?.kind==='file'&&InvoiceFolders.supported(h.name));
+  if(selected.length>200)throw Error('每批最多 200 个文件，请分批导入。');
+  return {files:await Promise.all(selected.map(h=>h.getFile())),handles:selected};
+}
+$('open').addEventListener('click',()=>{
+  if(busy())return;
+  if(!window.showOpenFilePicker)return $('file').click();
+  return folderAction(async()=>{
+    try{
+      const handles=await window.showOpenFilePicker({id:pickerId,multiple:true,types:[{description:'XML / OFD 发票',accept:{'application/xml':['.xml'],'application/octet-stream':['.ofd']}}]});
+      return fromHandles(handles);
+    }catch(e){if(['TypeError','SecurityError'].includes(e.name))$('file').click();else throw e;}
+  });
+});
+$('file').addEventListener('change',e=>{if(e.target.files.length)return importFiles(e.target.files);});
 window.addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('dragging');});
 window.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.body.classList.remove('dragging');});
-window.addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('dragging');const files=e.dataTransfer.files;if(files.length!==1){$('status').textContent='请一次拖入一个 XML 文件。';return;}openFile(files[0]);});
-window.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='o'){e.preventDefault();$('file').click();}});
+window.addEventListener('drop',e=>{
+  e.preventDefault();document.body.classList.remove('dragging');if(busy())return;
+  const files=Array.from(e.dataTransfer.files);
+  const items=Array.from(e.dataTransfer.items||[]).filter(i=>i.kind==='file');
+  if(!items.length||!items.every(i=>i.getAsFileSystemHandle))return importFiles(files);
+  // Capture all handles synchronously while the drop event is still active.
+  const handles=items.map(i=>i.getAsFileSystemHandle());
+  return folderAction(async()=>{
+    const entries=await Promise.all(handles).catch(()=>[]);
+    if(!entries.length)return {files};
+    if(entries.some(h=>h?.kind==='directory')){
+      if(entries.length!==1)throw Error('一次请只拖入一个文件夹。');
+      const dir=entries[0],data=await InvoiceFolders.scan(dir);
+      if(!await InvoiceFolders.access(dir)){data.candidate=dir;data.dir=null;}
+      return data;
+    }
+    if(entries.some(h=>!h))return {files};
+    return fromHandles(entries);
+  });
+});
+$('select-all').addEventListener('click',()=>{
+  if(busy())return;const choose=!batchItems.filter(i=>!i.error).every(i=>i.selected);
+  for(const i of batchItems)i.selected=choose&&!i.error;drawBatch();
+});
+$('batch-stop').addEventListener('click',()=>{if(batchBusy){batchStop=true;$('batch-summary').textContent='将于当前文件处理完成后停止。';}});
+$('batch-clear').addEventListener('click',()=>{
+  if(busy())return;closeInvoice();batchItems=[];folderNames=[];candidate=null;sourceFolder=null;
+  $('batch-summary').textContent='';drawBatch();
+});
+async function renameItems(single){
+  if(busy()||!sourceFolder)return;
+  const items=single?[current?.entry].filter(viewable):batchItems;
+  if(!items.length)return;
+  const options=namingOptions();
+  if(pendingEntry)closeInvoice();
+  ++loadId;batchBusy=!single;renaming=single;batchStop=false;
+  lockControls(true);drawBatch();$('status').textContent='';
+  try{
+    if(!await InvoiceFolders.access(sourceFolder,true)){
+      candidate=sourceFolder;sourceFolder=null;throw Error('请重新允许读写该文件夹。');
+    }
+    const result=await InvoiceBatch.run(items,sourceFolder,options,{
+      single,cancelled:()=>batchStop,onUpdate:(item,index,total)=>{
+        if(item.state==='done'){
+          folderNames=folderNames.filter(n=>n!==item.previousName);
+          folderNames.push(item.newName);
+        }
+        refreshPlan();$('batch-summary').textContent='正在处理 '+index+' / '+total;
+      }
+    });
+    $('batch-summary').textContent=single?'本张处理结果：'+items[0].message:
+      '处理结束：重命名 '+result.renamed+'，名称未变 '+result.unchanged+'，跳过 '+result.skipped+'，失败 '+result.failed+'，未处理 '+result.cancelled+'。';
+    if(current?.entry){
+      current.file=current.entry.file;$('filename').textContent=current.entry.newName||current.file.name;
+    }
+    folderNames=await InvoiceFolders.names(sourceFolder);
+  }catch(e){$('status').textContent=e.message;}
+  finally{renaming=false;batchBusy=false;lockControls(false);drawBatch();}
+}
+$('batch-rename').addEventListener('click',()=>renameItems(false));
+$('rename').addEventListener('click',()=>renameItems(true));
+$('print').addEventListener('click',()=>window.print());
+$('clear').addEventListener('click',()=>closeInvoice());
+window.addEventListener('keydown',e=>{
+  if(busy())return;
+  if((e.ctrlKey||e.metaKey)&&e.key==='o'){e.preventDefault();$('open').click();return;}
+  if(!current||e.ctrlKey||e.metaKey||e.altKey||e.target?.tagName==='INPUT')return;
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1);}
+});
 </script></body></html>
